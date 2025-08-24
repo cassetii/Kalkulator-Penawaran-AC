@@ -3,439 +3,625 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nala Aircon Pricelist</title>
-    <!-- Bootstrap 5 -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Font Awesome -->
+    <title>Nala Aircon Mobile - Pricelist & Calculator</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome Icons -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-    <!-- jsPDF -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     
     <style>
         :root {
-            --primary-color: #2c5aa0;
-            --secondary-color: #34c759;
-            --accent-color: #007aff;
-            --warning-color: #ff9500;
-            --danger-color: #ff3b30;
-            --light-bg: #f8f9fc;
-            --dark-text: #1d1d1f;
-            --light-text: #86868b;
+            --primary-blue: #3B82F6;
+            --primary-indigo: #6366F1;
+            --success-green: #10B981;
+            --warning-orange: #F59E0B;
+            --danger-red: #EF4444;
+            --gray-50: #F9FAFB;
+            --gray-100: #F3F4F6;
+            --gray-200: #E5E7EB;
+            --gray-300: #D1D5DB;
+            --gray-600: #4B5563;
+            --gray-700: #374151;
+            --gray-800: #1F2937;
+            --gray-900: #111827;
+        }
+
+        * {
+            box-sizing: border-box;
         }
 
         body {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #EBF4FF 0%, #E0E7FF 50%, #F0F9FF 100%);
             min-height: 100vh;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
         }
 
-        .main-container {
-            background: white;
-            border-radius: 20px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
-            margin: 20px auto;
+        /* Mobile-first responsive design */
+        .mobile-container {
+            max-width: 100%;
+            min-height: 100vh;
+            background: transparent;
+            padding: 0;
+        }
+
+        /* Header Styles */
+        .mobile-header {
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-indigo));
+            color: white;
+            padding: 1.5rem 1rem 2rem;
+            border-radius: 0 0 1.5rem 1.5rem;
+            box-shadow: 0 4px 20px rgba(59, 130, 246, 0.3);
+            position: relative;
             overflow: hidden;
         }
 
-        .header {
-            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
-            color: white;
-            padding: 30px;
-            text-align: center;
-            position: relative;
-        }
-
-        .header::before {
+        .mobile-header::before {
             content: '';
             position: absolute;
             top: 0;
             left: 0;
             right: 0;
             bottom: 0;
-            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="90" cy="90" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="50" cy="30" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="30" cy="70" r="1" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Ccircle cx='7' cy='7' r='1'/%3E%3Ccircle cx='53' cy='53' r='1'/%3E%3Ccircle cx='30' cy='18' r='1'/%3E%3Ccircle cx='18' cy='42' r='1'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
             opacity: 0.3;
         }
 
-        .header h1 {
-            font-size: 2.5rem;
-            font-weight: 700;
+        .header-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+
+        .header-title {
+            font-size: 1.75rem;
+            font-weight: 800;
             margin: 0;
-            position: relative;
-            z-index: 1;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
         }
 
-        .header p {
-            font-size: 1.1rem;
-            margin: 10px 0 0;
+        .header-subtitle {
+            font-size: 0.95rem;
             opacity: 0.9;
-            position: relative;
-            z-index: 1;
+            margin: 0.5rem 0 0;
+            font-weight: 400;
         }
 
-        .table-container {
-            padding: 30px;
-            background: var(--light-bg);
+        /* Navigation */
+        .nav-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 1rem 1.5rem;
+            background: transparent;
         }
 
-        .price-table {
+        .back-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
             background: white;
-            border-radius: 15px;
-            overflow: hidden;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border: none;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
         }
 
-        .table thead th {
-            background: linear-gradient(135deg, var(--dark-text), #2c2c2e);
-            color: white;
-            border: none;
-            font-weight: 600;
-            font-size: 0.9rem;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            padding: 15px 10px;
+        .back-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Card Styles */
+        .brand-card {
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            margin-bottom: 1rem;
+            overflow: hidden;
+            border: 1px solid var(--gray-100);
+            transition: all 0.3s ease;
+        }
+
+        .brand-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
         }
 
         .brand-header {
-            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
-            color: white !important;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .brand-row {
-            background-color: #f8f9fc;
-            font-weight: 500;
-            color: var(--dark-text);
-        }
-
-        .price-cell {
-            background: linear-gradient(135deg, #e8f5e8, #d5f4d5);
-            color: var(--secondary-color);
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            border-left: 3px solid var(--secondary-color);
-        }
-
-        .price-cell:hover {
-            background: linear-gradient(135deg, #d5f4d5, #c3f0c3);
-            transform: scale(1.02);
-            box-shadow: 0 5px 15px rgba(52, 199, 89, 0.3);
-        }
-
-        .modal-header {
-            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            padding: 1rem;
             color: white;
-            border: none;
-        }
-
-        .form-label {
-            font-weight: 600;
-            color: var(--dark-text);
-            margin-bottom: 8px;
-        }
-
-        .form-control, .form-select {
-            border: 2px solid #e5e5e7;
-            border-radius: 10px;
-            padding: 12px 15px;
-            font-size: 1rem;
-            transition: all 0.3s ease;
-        }
-
-        .form-control:focus, .form-select:focus {
-            border-color: var(--accent-color);
-            box-shadow: 0 0 0 0.2rem rgba(0, 122, 255, 0.25);
-        }
-
-        .calculation-card {
-            background: linear-gradient(135deg, var(--light-bg), white);
-            border: 2px solid #e5e5e7;
-            border-radius: 15px;
-            padding: 20px;
-            margin-top: 20px;
-        }
-
-        .total-section {
-            background: linear-gradient(135deg, var(--secondary-color), #30d158);
-            color: white;
-            border-radius: 15px;
-            padding: 25px;
-            text-align: center;
-            margin-top: 20px;
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
-            border: none;
-            border-radius: 10px;
-            padding: 12px 30px;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            transition: all 0.3s ease;
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 20px rgba(44, 90, 160, 0.3);
-        }
-
-        .btn-success {
-            background: linear-gradient(135deg, var(--secondary-color), #30d158);
-            border: none;
-            border-radius: 10px;
-            padding: 12px 30px;
-            font-weight: 600;
-        }
-
-        .btn-warning {
-            background: linear-gradient(135deg, var(--warning-color), #ffb340);
-            border: none;
-            border-radius: 10px;
-            padding: 12px 30px;
-            font-weight: 600;
-        }
-
-        .alert {
-            border: none;
-            border-radius: 15px;
-            padding: 15px 20px;
-        }
-
-        .alert-info {
-            background: linear-gradient(135deg, rgba(0, 122, 255, 0.1), rgba(0, 122, 255, 0.05));
-            border-left: 4px solid var(--accent-color);
-            color: var(--accent-color);
-        }
-
-        .pipe-warning {
-            background: linear-gradient(135deg, rgba(255, 149, 0, 0.1), rgba(255, 149, 0, 0.05));
-            border-left: 4px solid var(--warning-color);
-            color: var(--warning-color);
-            margin-top: 15px;
-        }
-
-        .calculation-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 10px 0;
-            border-bottom: 1px solid #e5e5e7;
-        }
-
-        .calculation-row:last-child {
-            border-bottom: none;
             font-weight: 700;
             font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
 
-        .responsive-table {
-            overflow-x: auto;
+        .brand-daikin { background: linear-gradient(135deg, #1E40AF, #3B82F6); }
+        .brand-gree { background: linear-gradient(135deg, #059669, #10B981); }
+        .brand-midea { background: linear-gradient(135deg, #7C3AED, #A855F7); }
+        .brand-hisense { background: linear-gradient(135deg, #DC2626, #EF4444); }
+        .brand-samsung { background: linear-gradient(135deg, #4F46E5, #6366F1); }
+        .brand-panasonic { background: linear-gradient(135deg, #0891B2, #06B6D4); }
+        .brand-lg { background: linear-gradient(135deg, #DB2777, #EC4899); }
+
+        .products-grid {
+            padding: 1rem;
         }
 
-        @media (max-width: 768px) {
-            .header h1 {
-                font-size: 2rem;
+        .product-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .product-name {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--gray-700);
+            margin-bottom: 0.75rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--gray-100);
+        }
+
+        .variants-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.75rem;
+        }
+
+        .variant-btn {
+            background: linear-gradient(135deg, #F0FDF4, #DCFCE7);
+            border: 2px solid #BBF7D0;
+            border-left: 4px solid var(--success-green);
+            border-radius: 0.75rem;
+            padding: 0.875rem;
+            text-align: left;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            text-decoration: none;
+            display: block;
+        }
+
+        .variant-btn:hover {
+            background: linear-gradient(135deg, #DCFCE7, #BBF7D0);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2);
+            text-decoration: none;
+        }
+
+        .variant-btn:active {
+            transform: scale(0.98);
+        }
+
+        .variant-capacity {
+            font-size: 0.75rem;
+            color: var(--gray-600);
+            margin-bottom: 0.25rem;
+        }
+
+        .variant-price {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--success-green);
+        }
+
+        /* Calculator Styles */
+        .calculator-container {
+            padding: 1rem;
+            max-width: 100%;
+        }
+
+        .selected-product {
+            background: linear-gradient(135deg, #EBF4FF, #DBEAFE);
+            border: 2px solid #BFDBFE;
+            border-radius: 1rem;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            background: white;
+            border-radius: 1rem;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            border: 1px solid var(--gray-100);
+        }
+
+        .form-label-icon {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+            color: var(--gray-700);
+        }
+
+        .form-label-icon i {
+            margin-right: 0.5rem;
+            width: 20px;
+            text-align: center;
+        }
+
+        .form-control {
+            border: 2px solid var(--gray-200);
+            border-radius: 0.5rem;
+            padding: 0.75rem 1rem;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 0.2rem rgba(59, 130, 246, 0.15);
+        }
+
+        .form-text {
+            font-size: 0.8rem;
+            color: var(--gray-600);
+            margin-top: 0.5rem;
+        }
+
+        .accessories-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.75rem;
+        }
+
+        .accessory-item {
+            background: white;
+            border-radius: 1rem;
+            padding: 1rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            border: 1px solid var(--gray-100);
+        }
+
+        .accessory-label {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+            color: var(--gray-700);
+            font-size: 0.85rem;
+        }
+
+        .accessory-label i {
+            margin-right: 0.5rem;
+            width: 16px;
+            text-align: center;
+        }
+
+        .accessory-input {
+            text-align: center;
+            padding: 0.5rem;
+            border: 2px solid var(--gray-200);
+            border-radius: 0.5rem;
+            width: 100%;
+        }
+
+        .accessory-price {
+            font-size: 0.75rem;
+            color: var(--gray-600);
+            text-align: center;
+            margin-top: 0.5rem;
+        }
+
+        /* Special Pipe Warning */
+        .pipe-warning {
+            background: linear-gradient(135deg, #FEF3C7, #FDE68A);
+            border: 2px solid #F59E0B;
+            border-radius: 1rem;
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+
+        .warning-header {
+            color: #92400E;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .warning-header i {
+            margin-right: 0.5rem;
+        }
+
+        /* Total Section */
+        .total-section {
+            background: linear-gradient(135deg, var(--success-green), #059669);
+            color: white;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            text-align: center;
+            margin: 1.5rem 0;
+            box-shadow: 0 4px 20px rgba(16, 185, 129, 0.3);
+        }
+
+        .total-label {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .total-label i {
+            margin-right: 0.5rem;
+        }
+
+        .total-amount {
+            font-size: 2rem;
+            font-weight: 800;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 0.75rem;
+            margin: 1.5rem 0 2rem;
+        }
+
+        .btn-modern {
+            flex: 1;
+            padding: 0.875rem 1rem;
+            border: none;
+            border-radius: 0.75rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-modern i {
+            margin-right: 0.5rem;
+        }
+
+        .btn-modern:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-modern:active {
+            transform: scale(0.98);
+        }
+
+        .btn-reset {
+            background: linear-gradient(135deg, var(--warning-orange), #F59E0B);
+            color: white;
+        }
+
+        .btn-reset:hover {
+            background: linear-gradient(135deg, #F59E0B, #D97706);
+            color: white;
+        }
+
+        .btn-export {
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-indigo));
+            color: white;
+        }
+
+        .btn-export:hover {
+            background: linear-gradient(135deg, var(--primary-indigo), #4F46E5);
+            color: white;
+        }
+
+        /* Responsive adjustments */
+        @media (min-width: 576px) {
+            .mobile-container {
+                max-width: 480px;
+                margin: 0 auto;
+                box-shadow: 0 0 30px rgba(0,0,0,0.1);
             }
-            
-            .table-container {
-                padding: 15px;
+
+            body {
+                padding: 1rem 0;
             }
-            
-            .modal-dialog {
-                margin: 10px;
+
+            .mobile-header {
+                border-radius: 1.5rem 1.5rem 0 0;
             }
         }
 
-        .animate-in {
-            animation: slideIn 0.5s ease-out;
+        @media (min-width: 768px) {
+            .variants-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .accessories-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
         }
 
-        @keyframes slideIn {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+        /* Loading and animations */
+        .fade-in {
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .scale-in {
+            animation: scaleIn 0.2s ease-out;
+        }
+
+        @keyframes scaleIn {
+            from { transform: scale(0.95); }
+            to { transform: scale(1); }
+        }
+
+        /* Hidden class */
+        .d-none {
+            display: none !important;
+        }
+
+        /* Main content padding */
+        .main-content {
+            padding: 1rem;
         }
     </style>
 </head>
 <body>
-    <div class="container-fluid">
-        <div class="main-container animate-in">
-            <!-- Header -->
-            <div class="header">
-                <h1><i class="fas fa-snowflake me-3"></i>Nala Aircon Pricelist</h1>
-                <p>Solusi Terbaik untuk Kebutuhan AC Anda</p>
-            </div>
-
-            <!-- Price Table -->
-            <div class="table-container">
-                <div class="responsive-table">
-                    <div class="price-table">
-                        <table class="table table-hover mb-0">
-                            <thead>
-                                <tr>
-                                    <th>MEREK AC</th>
-                                    <th>0.5 PK</th>
-                                    <th>3/4 PK</th>
-                                    <th>1 PK</th>
-                                    <th>1.5 PK</th>
-                                    <th>2 PK</th>
-                                    <th>2.5 PK</th>
-                                    <th>3 PK</th>
-                                    <th>3.5 PK</th>
-                                    <th>4 PK</th>
-                                    <th>5 PK</th>
-                                    <th>5 PK FLOOR</th>
-                                </tr>
-                            </thead>
-                            <tbody id="priceTableBody">
-                                <!-- Table content will be populated by JavaScript -->
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
+    <div class="mobile-container">
+        <!-- Main Header -->
+        <div id="mainHeader" class="mobile-header">
+            <div class="header-content">
+                <h1 class="header-title">
+                    <i class="fas fa-snowflake me-2"></i>
+                    Nala Aircon
+                </h1>
+                <p class="header-subtitle">Solusi Terbaik untuk Kebutuhan AC Anda</p>
             </div>
         </div>
-    </div>
 
-    <!-- Calculation Modal -->
-    <div class="modal fade" id="calculationModal" tabindex="-1" aria-labelledby="calculationModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-xl">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="calculationModalLabel">
-                        <i class="fas fa-calculator me-2"></i>Kalkulator Biaya Instalasi AC
-                    </h5>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        <!-- Calculator Header (Hidden by default) -->
+        <div id="calculatorHeader" class="nav-header d-none">
+            <button class="back-btn" onclick="showProductList()">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <h2 class="mb-0 fw-bold" style="color: var(--gray-800);">Kalkulator Biaya</h2>
+            <div style="width: 40px;"></div>
+        </div>
+
+        <!-- Product List View -->
+        <div id="productListView" class="main-content">
+            <!-- Products will be dynamically inserted here -->
+        </div>
+
+        <!-- Calculator View (Hidden by default) -->
+        <div id="calculatorView" class="calculator-container d-none">
+            <!-- Selected Product Info -->
+            <div id="selectedProductInfo" class="selected-product">
+                <h5 class="fw-bold mb-2" style="color: var(--primary-blue);">
+                    <i class="fas fa-info-circle me-2"></i>Produk Dipilih
+                </h5>
+                <div id="productDetails"></div>
+            </div>
+
+            <!-- Calculator Form -->
+            <div id="calculatorForm">
+                <!-- Pipe Length -->
+                <div class="form-group">
+                    <div class="form-label-icon">
+                        <i class="fas fa-ruler text-primary"></i>
+                        Panjang Pipa (meter)
+                    </div>
+                    <input type="number" id="pipeLength" class="form-control" value="5" min="0" step="0.5">
+                    <div class="form-text">Harga per meter: <span id="pipePricePerMeter">Rp 100.000</span></div>
                 </div>
-                <div class="modal-body">
-                    <div class="row">
-                        <div class="col-lg-8">
-                            <div class="mb-4">
-                                <h6 class="text-primary"><i class="fas fa-info-circle me-2"></i>Produk yang Dipilih</h6>
-                                <div class="alert alert-info">
-                                    <strong id="selectedProduct"></strong><br>
-                                    <span id="selectedCapacity"></span><br>
-                                    Harga: <strong id="selectedPrice"></strong>
-                                </div>
-                            </div>
 
-                            <form id="calculationForm">
-                                <div class="row">
-                                    <div class="col-md-6 mb-3">
-                                        <label for="pipeLength" class="form-label">
-                                            <i class="fas fa-ruler me-2"></i>Panjang Pipa (meter)
-                                        </label>
-                                        <input type="number" class="form-control" id="pipeLength" min="0" max="50" step="0.5" value="5" required>
-                                        <div class="form-text">Harga per meter: <span id="pipePricePerMeter">Rp 100.000</span></div>
-                                    </div>
+                <!-- Cable Length -->
+                <div class="form-group">
+                    <div class="form-label-icon">
+                        <i class="fas fa-plug text-warning"></i>
+                        Panjang Kabel (meter)
+                    </div>
+                    <input type="number" id="cableLength" class="form-control" value="5" min="0" step="0.5">
+                    <div class="form-text">Harga per meter: <span id="cablePricePerMeter">Rp 18.000</span></div>
+                </div>
 
-                                    <div class="col-md-6 mb-3">
-                                        <label for="cableLength" class="form-label">
-                                            <i class="fas fa-plug me-2"></i>Panjang Kabel (meter)
-                                        </label>
-                                        <input type="number" class="form-control" id="cableLength" min="0" max="50" step="0.5" value="5" required>
-                                        <div class="form-text">Harga per meter: <span id="cablePricePerMeter">Rp 18.000</span></div>
-                                    </div>
-                                </div>
+                <!-- Special Pipe Warning -->
+                <div id="pipeWarning" class="pipe-warning d-none">
+                    <div class="warning-header">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        Penarikan Pipa Khusus
+                    </div>
+                    <div class="text-warning mb-3" style="font-size: 0.9rem;">
+                        Karena panjang pipa lebih dari 5 meter, diperlukan biaya penarikan khusus.
+                    </div>
+                    <input type="number" id="specialPipeLength" class="form-control" value="0" min="0" step="0.5" placeholder="Panjang penarikan khusus">
+                    <div class="form-text">Harga: Rp 25.000 per meter</div>
+                </div>
 
-                                <div id="pipeWarning" class="alert pipe-warning d-none">
-                                    <i class="fas fa-exclamation-triangle me-2"></i>
-                                    <strong>Penarikan Pipa Khusus</strong><br>
-                                    Karena panjang pipa lebih dari 5 meter, diperlukan biaya penarikan khusus.
-                                    <div class="mt-2">
-                                        <label for="specialPipeLength" class="form-label">Panjang Penarikan Khusus (meter)</label>
-                                        <input type="number" class="form-control" id="specialPipeLength" min="0" max="50" step="0.5" value="0">
-                                        <div class="form-text">Harga: Rp 25.000 per meter</div>
-                                    </div>
-                                </div>
-
-                                <div class="row">
-                                    <div class="col-md-4 mb-3">
-                                        <label for="ducktipQty" class="form-label">
-                                            <i class="fas fa-tools me-2"></i>Ducktip (pcs)
-                                        </label>
-                                        <input type="number" class="form-control" id="ducktipQty" min="0" max="20" value="2" required>
-                                        <div class="form-text">Harga: Rp 10.000 per pcs</div>
-                                    </div>
-
-                                    <div class="col-md-4 mb-3">
-                                        <label for="bracketQty" class="form-label">
-                                            <i class="fas fa-anchor me-2"></i>Bracket (pcs)
-                                        </label>
-                                        <input type="number" class="form-control" id="bracketQty" min="0" max="10" value="1" required>
-                                        <div class="form-text">Harga per pcs: <span id="bracketPrice">Rp 100.000</span></div>
-                                    </div>
-
-                                    <div class="col-md-4 mb-3">
-                                        <label for="drainPipeQty" class="form-label">
-                                            <i class="fas fa-tint me-2"></i>Pipa Pembuangan (batang)
-                                        </label>
-                                        <input type="number" class="form-control" id="drainPipeQty" min="0" max="10" value="1" required>
-                                        <div class="form-text">Harga: Rp 10.000 per batang</div>
-                                    </div>
-                                </div>
-
-                                <div class="row">
-                                    <div class="col-md-6 mb-3">
-                                        <label for="ductingQty" class="form-label">
-                                            <i class="fas fa-wind me-2"></i>Ducting (pcs)
-                                        </label>
-                                        <input type="number" class="form-control" id="ductingQty" min="0" max="20" value="0">
-                                        <div class="form-text">Harga: Rp 15.000 per pcs</div>
-                                    </div>
-
-                                    <div class="col-md-6 mb-3">
-                                        <label for="customerName" class="form-label">
-                                            <i class="fas fa-user me-2"></i>Nama Customer
-                                        </label>
-                                        <input type="text" class="form-control" id="customerName" placeholder="Masukkan nama customer" maxlength="100">
-                                    </div>
-                                </div>
-                            </form>
+                <!-- Accessories Grid -->
+                <div class="accessories-grid">
+                    <div class="accessory-item">
+                        <div class="accessory-label">
+                            <i class="fas fa-tools text-secondary"></i>
+                            Ducktip
                         </div>
+                        <input type="number" id="ducktipQty" class="accessory-input" value="2" min="0">
+                        <div class="accessory-price">Rp 10.000/pcs</div>
+                    </div>
 
-                        <div class="col-lg-4">
-                            <div class="calculation-card">
-                                <h6 class="text-primary mb-3"><i class="fas fa-calculator me-2"></i>Rincian Biaya</h6>
-                                <div id="calculationDetails">
-                                    <!-- Calculation details will be populated here -->
-                                </div>
-                                <div class="total-section">
-                                    <h5><i class="fas fa-money-bill-wave me-2"></i>Total Biaya</h5>
-                                    <h3 id="totalCost">Rp 0</h3>
-                                </div>
-                            </div>
+                    <div class="accessory-item">
+                        <div class="accessory-label">
+                            <i class="fas fa-anchor text-secondary"></i>
+                            Bracket
                         </div>
+                        <input type="number" id="bracketQty" class="accessory-input" value="1" min="0">
+                        <div class="accessory-price"><span id="bracketPrice">Rp 100.000</span>/pcs</div>
+                    </div>
+
+                    <div class="accessory-item">
+                        <div class="accessory-label">
+                            <i class="fas fa-tint text-info"></i>
+                            Pipa Buang
+                        </div>
+                        <input type="number" id="drainPipeQty" class="accessory-input" value="1" min="0">
+                        <div class="accessory-price">Rp 10.000/btg</div>
+                    </div>
+
+                    <div class="accessory-item">
+                        <div class="accessory-label">
+                            <i class="fas fa-wind text-success"></i>
+                            Ducting
+                        </div>
+                        <input type="number" id="ductingQty" class="accessory-input" value="0" min="0">
+                        <div class="accessory-price">Rp 15.000/pcs</div>
                     </div>
                 </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
-                        <i class="fas fa-times me-2"></i>Tutup
+
+                <!-- Customer Name -->
+                <div class="form-group">
+                    <div class="form-label-icon">
+                        <i class="fas fa-user text-purple"></i>
+                        Nama Customer
+                    </div>
+                    <input type="text" id="customerName" class="form-control" placeholder="Masukkan nama customer">
+                </div>
+
+                <!-- Total Section -->
+                <div class="total-section">
+                    <div class="total-label">
+                        <i class="fas fa-calculator"></i>
+                        Total Biaya
+                    </div>
+                    <div id="totalAmount" class="total-amount">Rp 0</div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <button class="btn-modern btn-reset" onclick="resetCalculator()">
+                        <i class="fas fa-refresh"></i>
+                        Reset
                     </button>
-                    <button type="button" class="btn btn-warning" id="resetBtn">
-                        <i class="fas fa-refresh me-2"></i>Reset
-                    </button>
-                    <button type="button" class="btn btn-success" id="exportPdfBtn">
-                        <i class="fas fa-file-pdf me-2"></i>Export PDF
+                    <button class="btn-modern btn-export" onclick="exportPDF()">
+                        <i class="fas fa-file-pdf"></i>
+                        Export PDF
                     </button>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Bootstrap & JavaScript -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
-    
+    <!-- Bootstrap JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+    <!-- jsPDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
     <script>
-        // Product data with pricing
+        // Product Data
         const products = [
             // DAIKIN
             { brand: "DAIKIN", name: "Malaysia Split", capacity: 0.5, price: 3951800, type: "split" },
@@ -444,27 +630,14 @@
             { brand: "DAIKIN", name: "Malaysia Split", capacity: 1.5, price: 5294900, type: "split" },
             { brand: "DAIKIN", name: "Malaysia Split", capacity: 2, price: 6959900, type: "split" },
             { brand: "DAIKIN", name: "Malaysia Split", capacity: 2.5, price: 9779300, type: "split" },
-            
             { brand: "DAIKIN", name: "Thailand Split", capacity: 0.5, price: 4295900, type: "split" },
             { brand: "DAIKIN", name: "Thailand Split", capacity: 0.75, price: 4462400, type: "split" },
             { brand: "DAIKIN", name: "Thailand Split", capacity: 1, price: 4662200, type: "split" },
             { brand: "DAIKIN", name: "Thailand Split", capacity: 1.5, price: 5727800, type: "split" },
             { brand: "DAIKIN", name: "Thailand Split", capacity: 2, price: 7570400, type: "split" },
             { brand: "DAIKIN", name: "Thailand Split", capacity: 2.5, price: 10656200, type: "split" },
-            
             { brand: "DAIKIN", name: "Breeze Split", capacity: 0.5, price: 3352400, type: "split" },
             { brand: "DAIKIN", name: "Breeze Split", capacity: 1, price: 3752000, type: "split" },
-            
-            { brand: "DAIKIN", name: "Nusantara Inverter", capacity: 1, price: 5250000, type: "split" },
-            { brand: "DAIKIN", name: "Nusantara Non-Inverter", capacity: 1, price: 4362300, type: "split" },
-            { brand: "DAIKIN", name: "Nusantara Non-Inverter", capacity: 1.5, price: 5416800, type: "split" },
-            { brand: "DAIKIN", name: "Nusantara Non-Inverter", capacity: 2, price: 7215000, type: "split" },
-            
-            { brand: "DAIKIN", name: "Cassette 4 Way", capacity: 3, price: 17826800, type: "cassette" },
-            { brand: "DAIKIN", name: "Cassette Round Flow Inverter", capacity: 2, price: 18304100, type: "cassette" },
-            { brand: "DAIKIN", name: "Cassette Round Flow Inverter", capacity: 3, price: 25274900, type: "cassette" },
-            { brand: "DAIKIN", name: "Cassette 8 Way Flow", capacity: 2, price: 16073000, type: "cassette" },
-            { brand: "DAIKIN", name: "Cassette 8 Way Flow", capacity: 3.5, price: 22178000, type: "cassette" },
             { brand: "DAIKIN", name: "Floor Standing Malaysia", capacity: 5, price: 25119500, type: "floor_standing" },
             
             // GREE
@@ -476,9 +649,6 @@
             { brand: "GREE", name: "Floor Standing", capacity: 2, price: 10967000, type: "floor_standing" },
             { brand: "GREE", name: "Floor Standing", capacity: 3, price: 12776300, type: "floor_standing" },
             { brand: "GREE", name: "Floor Standing", capacity: 5, price: 21989300, type: "floor_standing" },
-            { brand: "GREE", name: "Cassette", capacity: 3, price: 14152700, type: "cassette" },
-            { brand: "GREE", name: "Cassette", capacity: 5, price: 14783333, type: "cassette" },
-            { brand: "GREE", name: "Cassette", capacity: 5, price: 25130600, type: "cassette" },
             
             // MIDEA
             { brand: "MIDEA", name: "Standard Split", capacity: 0.5, price: 2650000, type: "split" },
@@ -513,36 +683,24 @@
             { brand: "LG HERCULES", name: "Standard Split", capacity: 2, price: 5916500, type: "split" }
         ];
 
+        // Pricing rates
+        const pipeRates = { '0.5-1': 100000, '1.5-2': 120000, '2.5-3': 150000, '3+': 175000 };
+        const cableRates = { '0.5-1': 18000, '1.5-2': 20000, '2.5-3': 25000, '3+': 35000 };
+        const installationRates = { '0.5-1': 350000, '1.5-2': 450000, '3-cassette-floor': 500000, '3+-cassette-floor': 850000 };
+        const bracketRates = { '0.5-2': 100000, '2+': 150000 };
+
         let currentProduct = null;
 
-        // Pricing rules
-        const pipeRates = {
-            '0.5-1': 100000,
-            '1.5-2': 120000,
-            '2.5-3': 150000,
-            '3+': 175000
-        };
+        // Utility Functions
+        function formatCurrency(amount) {
+            return new Intl.NumberFormat('id-ID', {
+                style: 'currency',
+                currency: 'IDR',
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0
+            }).format(amount || 0);
+        }
 
-        const cableRates = {
-            '0.5-1': 18000,
-            '1.5-2': 20000,
-            '2.5-3': 25000,
-            '3+': 35000
-        };
-
-        const installationRates = {
-            '0.5-1': 350000,
-            '1.5-2': 450000,
-            '3-cassette-floor': 500000,
-            '3+-cassette-floor': 850000
-        };
-
-        const bracketRates = {
-            '0.5-2': 100000,
-            '2+': 150000
-        };
-
-        // Get rate based on capacity with safe fallback
         function getRate(capacity, type, rateObject) {
             let rate = 0;
             
@@ -570,7 +728,6 @@
                 }
             }
             
-            // Fallback values if rate is still undefined
             if (!rate || isNaN(rate)) {
                 if (rateObject === pipeRates) rate = 100000;
                 else if (rateObject === cableRates) rate = 18000;
@@ -579,27 +736,24 @@
                 else rate = 0;
             }
             
-            return safeParseFloat(rate, 0);
+            return rate;
         }
 
-        // Format currency with safe number handling
-        function formatCurrency(amount) {
-            const safeAmount = safeParseFloat(amount, 0);
-            return new Intl.NumberFormat('id-ID', {
-                style: 'currency',
-                currency: 'IDR',
-                minimumFractionDigits: 0,
-                maximumFractionDigits: 0
-            }).format(safeAmount);
-        }
-
-        // Generate table
-        function generateTable() {
+        // Generate Product List
+        function generateProductList() {
             const brands = [...new Set(products.map(p => p.brand))];
-            const capacities = [0.5, 0.75, 1, 1.5, 2, 2.5, 3, 3.5, 4, 5, 'floor'];
-            
+            const brandClasses = {
+                'DAIKIN': 'brand-daikin',
+                'GREE': 'brand-gree', 
+                'MIDEA': 'brand-midea',
+                'HISENSE': 'brand-hisense',
+                'SAMSUNG': 'brand-samsung',
+                'PANASONIC': 'brand-panasonic',
+                'LG HERCULES': 'brand-lg'
+            };
+
             let html = '';
-            
+
             brands.forEach(brand => {
                 const brandProducts = products.filter(p => p.brand === brand);
                 const groupedByName = {};
@@ -610,322 +764,219 @@
                     }
                     groupedByName[product.name].push(product);
                 });
-                
-                html += `<tr><td class="brand-header">${brand}</td>`;
-                capacities.forEach(() => html += '<td></td>');
-                html += '</tr>';
-                
+
+                html += `
+                    <div class="brand-card fade-in">
+                        <div class="brand-header ${brandClasses[brand] || ''}">${brand}</div>
+                        <div class="products-grid">
+                `;
+
                 Object.entries(groupedByName).forEach(([name, nameProducts]) => {
-                    html += `<tr><td class="brand-row">${name}</td>`;
-                    
-                    capacities.forEach(capacity => {
-                        let product = null;
-                        if (capacity === 'floor') {
-                            product = nameProducts.find(p => p.capacity === 5 && p.type === 'floor_standing');
-                        } else {
-                            product = nameProducts.find(p => p.capacity === capacity);
-                        }
+                    html += `
+                        <div class="product-group">
+                            <div class="product-name">${name}</div>
+                            <div class="variants-grid">
+                    `;
+
+                    nameProducts.forEach(product => {
+                        const capacityText = product.capacity + ' PK' + 
+                            (product.type === 'floor_standing' ? ' Floor' : '');
                         
-                        if (product) {
-                            html += `<td class="price-cell" onclick="openCalculator('${brand}', '${name}', ${product.capacity}, ${product.price}, '${product.type}')">${formatCurrency(product.price)}</td>`;
-                        } else {
-                            html += '<td></td>';
-                        }
+                        html += `
+                            <div class="variant-btn scale-in" onclick="openCalculator('${brand}', '${name}', ${product.capacity}, ${product.price}, '${product.type}')">
+                                <div class="variant-capacity">${capacityText}</div>
+                                <div class="variant-price">${formatCurrency(product.price)}</div>
+                            </div>
+                        `;
                     });
-                    
-                    html += '</tr>';
+
+                    html += `
+                            </div>
+                        </div>
+                    `;
                 });
+
+                html += `
+                        </div>
+                    </div>
+                `;
             });
-            
-            document.getElementById('priceTableBody').innerHTML = html;
+
+            document.getElementById('productListView').innerHTML = html;
         }
 
-        // Open calculator modal
+        // Open Calculator
         function openCalculator(brand, name, capacity, price, type) {
             currentProduct = { brand, name, capacity, price, type };
             
-            document.getElementById('selectedProduct').textContent = `${brand} - ${name}`;
-            document.getElementById('selectedCapacity').textContent = `Kapasitas: ${capacity} PK`;
-            document.getElementById('selectedPrice').textContent = formatCurrency(price);
-            
-            // Set rates
+            // Update selected product info
+            document.getElementById('productDetails').innerHTML = `
+                <div class="fw-bold text-dark">${brand} - ${name}</div>
+                <div style="color: var(--gray-600);">Kapasitas: ${capacity} PK</div>
+                <div class="fw-bold mt-1" style="color: var(--success-green);">
+                    Harga: ${formatCurrency(price)}
+                </div>
+            `;
+
+            // Update rates display
             const pipeRate = getRate(capacity, type, pipeRates);
             const cableRate = getRate(capacity, type, cableRates);
             const bracketRate = getRate(capacity, type, bracketRates);
-            
+
             document.getElementById('pipePricePerMeter').textContent = formatCurrency(pipeRate);
             document.getElementById('cablePricePerMeter').textContent = formatCurrency(cableRate);
             document.getElementById('bracketPrice').textContent = formatCurrency(bracketRate);
-            
-            // Reset form
-            resetForm();
-            
-            // Show modal
-            new bootstrap.Modal(document.getElementById('calculationModal')).show();
+
+            // Show calculator view
+            showCalculatorView();
+            calculateTotal();
         }
 
-        // Safe number parsing to prevent NaN
-        function safeParseFloat(value, defaultValue = 0) {
-            const parsed = parseFloat(value);
-            return isNaN(parsed) || !isFinite(parsed) ? defaultValue : parsed;
+        // View Management
+        function showCalculatorView() {
+            document.getElementById('mainHeader').classList.add('d-none');
+            document.getElementById('calculatorHeader').classList.remove('d-none');
+            document.getElementById('productListView').classList.add('d-none');
+            document.getElementById('calculatorView').classList.remove('d-none');
+            document.getElementById('calculatorView').classList.add('fade-in');
         }
 
-        function safeParseInt(value, defaultValue = 0) {
-            const parsed = parseInt(value);
-            return isNaN(parsed) || !isFinite(parsed) ? defaultValue : parsed;
+        function showProductList() {
+            document.getElementById('mainHeader').classList.remove('d-none');
+            document.getElementById('calculatorHeader').classList.add('d-none');
+            document.getElementById('productListView').classList.remove('d-none');
+            document.getElementById('calculatorView').classList.add('d-none');
+            currentProduct = null;
         }
 
-        // Calculate total
+        // Calculate Total
         function calculateTotal() {
             if (!currentProduct) return;
-            
-            try {
-                // Safe parsing with default values
-                const pipeLength = safeParseFloat(document.getElementById('pipeLength').value, 5);
-                const cableLength = safeParseFloat(document.getElementById('cableLength').value, 5);
-                const specialPipeLength = safeParseFloat(document.getElementById('specialPipeLength').value, 0);
-                const ducktipQty = safeParseInt(document.getElementById('ducktipQty').value, 2);
-                const bracketQty = safeParseInt(document.getElementById('bracketQty').value, 1);
-                const drainPipeQty = safeParseInt(document.getElementById('drainPipeQty').value, 1);
-                const ductingQty = safeParseInt(document.getElementById('ductingQty').value, 0);
-                
-                const { capacity, price, type } = currentProduct;
-                
-                // Ensure all rates are valid numbers
-                const pipeRate = safeParseFloat(getRate(capacity, type, pipeRates), 100000);
-                const cableRate = safeParseFloat(getRate(capacity, type, cableRates), 18000);
-                const installationRate = safeParseFloat(getRate(capacity, type, installationRates), 350000);
-                const bracketRate = safeParseFloat(getRate(capacity, type, bracketRates), 100000);
-                
-                // Calculations with safe math
-                const unitPrice = safeParseFloat(price, 0);
-                const pipeCost = safeParseFloat(pipeLength * pipeRate, 0);
-                const cableCost = safeParseFloat(cableLength * cableRate, 0);
-                const specialPipeCost = safeParseFloat(specialPipeLength * 25000, 0);
-                const ducktipCost = safeParseFloat(ducktipQty * 10000, 0);
-                const bracketCost = safeParseFloat(bracketQty * bracketRate, 0);
-                const drainPipeCost = safeParseFloat(drainPipeQty * 10000, 0);
-                const ductingCost = safeParseFloat(ductingQty * 15000, 0);
-                const installationCost = installationRate;
-                
-                const totalCost = unitPrice + pipeCost + cableCost + specialPipeCost + 
-                                ducktipCost + bracketCost + drainPipeCost + ductingCost + installationCost;
-                
-                // Ensure total is valid
-                const safeTotalCost = safeParseFloat(totalCost, 0);
-                
-                // Display calculation details
-                const detailsHtml = `
-                    <div class="calculation-row">
-                        <span>Harga Unit AC</span>
-                        <span>${formatCurrency(unitPrice)}</span>
-                    </div>
-                    <div class="calculation-row">
-                        <span>Pipa (${pipeLength}m × ${formatCurrency(pipeRate)})</span>
-                        <span>${formatCurrency(pipeCost)}</span>
-                    </div>
-                    <div class="calculation-row">
-                        <span>Kabel (${cableLength}m × ${formatCurrency(cableRate)})</span>
-                        <span>${formatCurrency(cableCost)}</span>
-                    </div>
-                    ${specialPipeCost > 0 ? `<div class="calculation-row">
-                        <span>Penarikan Khusus (${specialPipeLength}m × Rp 25.000)</span>
-                        <span>${formatCurrency(specialPipeCost)}</span>
-                    </div>` : ''}
-                    <div class="calculation-row">
-                        <span>Ducktip (${ducktipQty} pcs × Rp 10.000)</span>
-                        <span>${formatCurrency(ducktipCost)}</span>
-                    </div>
-                    <div class="calculation-row">
-                        <span>Bracket (${bracketQty} pcs × ${formatCurrency(bracketRate)})</span>
-                        <span>${formatCurrency(bracketCost)}</span>
-                    </div>
-                    <div class="calculation-row">
-                        <span>Pipa Pembuangan (${drainPipeQty} batang × Rp 10.000)</span>
-                        <span>${formatCurrency(drainPipeCost)}</span>
-                    </div>
-                    <div class="calculation-row">
-                        <span>Ducting (${ductingQty} pcs × Rp 15.000)</span>
-                        <span>${formatCurrency(ductingCost)}</span>
-                    </div>
-                    <div class="calculation-row">
-                        <span>Jasa Instalasi</span>
-                        <span>${formatCurrency(installationCost)}</span>
-                    </div>
-                    <div class="calculation-row">
-                        <span><strong>TOTAL</strong></span>
-                        <span><strong>${formatCurrency(safeTotalCost)}</strong></span>
-                    </div>
-                `;
-                
-                document.getElementById('calculationDetails').innerHTML = detailsHtml;
-                document.getElementById('totalCost').textContent = formatCurrency(safeTotalCost);
-                
-                // Show/hide pipe warning
-                const pipeWarning = document.getElementById('pipeWarning');
-                if (pipeLength > 5) {
-                    pipeWarning.classList.remove('d-none');
-                    if (specialPipeLength === 0) {
-                        document.getElementById('specialPipeLength').value = Math.max(0, pipeLength - 5);
-                        // Recalculate after setting special pipe length
-                        setTimeout(calculateTotal, 100);
-                    }
-                } else {
-                    pipeWarning.classList.add('d-none');
-                    document.getElementById('specialPipeLength').value = 0;
+
+            const pipeLength = parseFloat(document.getElementById('pipeLength').value) || 0;
+            const cableLength = parseFloat(document.getElementById('cableLength').value) || 0;
+            const specialPipeLength = parseFloat(document.getElementById('specialPipeLength').value) || 0;
+            const ducktipQty = parseInt(document.getElementById('ducktipQty').value) || 0;
+            const bracketQty = parseInt(document.getElementById('bracketQty').value) || 0;
+            const drainPipeQty = parseInt(document.getElementById('drainPipeQty').value) || 0;
+            const ductingQty = parseInt(document.getElementById('ductingQty').value) || 0;
+
+            const { capacity, price, type } = currentProduct;
+
+            const pipeRate = getRate(capacity, type, pipeRates);
+            const cableRate = getRate(capacity, type, cableRates);
+            const installationRate = getRate(capacity, type, installationRates);
+            const bracketRate = getRate(capacity, type, bracketRates);
+
+            const unitPrice = price;
+            const pipeCost = pipeLength * pipeRate;
+            const cableCost = cableLength * cableRate;
+            const specialPipeCost = specialPipeLength * 25000;
+            const ducktipCost = ducktipQty * 10000;
+            const bracketCost = bracketQty * bracketRate;
+            const drainPipeCost = drainPipeQty * 10000;
+            const ductingCost = ductingQty * 15000;
+            const installationCost = installationRate;
+
+            const totalCost = unitPrice + pipeCost + cableCost + specialPipeCost + 
+                            ducktipCost + bracketCost + drainPipeCost + ductingCost + installationCost;
+
+            document.getElementById('totalAmount').textContent = formatCurrency(totalCost);
+
+            // Show/hide pipe warning
+            const pipeWarning = document.getElementById('pipeWarning');
+            if (pipeLength > 5) {
+                pipeWarning.classList.remove('d-none');
+                if (specialPipeLength === 0) {
+                    document.getElementById('specialPipeLength').value = Math.max(0, pipeLength - 5);
+                    setTimeout(calculateTotal, 100);
                 }
-                
-            } catch (error) {
-                console.error('Calculation error:', error);
-                // Fallback display
-                document.getElementById('calculationDetails').innerHTML = '<div class="alert alert-warning">Error dalam perhitungan. Silakan refresh dan coba lagi.</div>';
-                document.getElementById('totalCost').textContent = 'Rp 0';
+            } else {
+                pipeWarning.classList.add('d-none');
+                document.getElementById('specialPipeLength').value = 0;
             }
         }
 
-        // Reset form
-        function resetForm() {
-            document.getElementById('calculationForm').reset();
+        // Reset Calculator
+        function resetCalculator() {
             document.getElementById('pipeLength').value = 5;
             document.getElementById('cableLength').value = 5;
+            document.getElementById('specialPipeLength').value = 0;
             document.getElementById('ducktipQty').value = 2;
             document.getElementById('bracketQty').value = 1;
             document.getElementById('drainPipeQty').value = 1;
             document.getElementById('ductingQty').value = 0;
-            document.getElementById('specialPipeLength').value = 0;
+            document.getElementById('customerName').value = '';
             document.getElementById('pipeWarning').classList.add('d-none');
             calculateTotal();
         }
 
-        // Export to PDF with safe data handling
-        function exportToPDF() {
+        // Export PDF
+        function exportPDF() {
             if (!currentProduct) {
                 alert('Tidak ada produk yang dipilih untuk diekspor.');
                 return;
             }
-            
+
             try {
                 const { jsPDF } = window.jspdf;
                 const doc = new jsPDF();
-                
+
                 const customerName = document.getElementById('customerName').value.trim() || 'Customer';
-                const totalCostText = document.getElementById('totalCost').textContent || 'Rp 0';
-                
+                const totalCostText = document.getElementById('totalAmount').textContent || 'Rp 0';
+
                 // Header
                 doc.setFontSize(20);
-                doc.setTextColor(44, 90, 160);
+                doc.setTextColor(59, 130, 246);
                 doc.text('NALA AIRCON', 105, 20, { align: 'center' });
                 doc.setFontSize(14);
                 doc.text('Quotation / Penawaran Harga', 105, 30, { align: 'center' });
-                
+
                 // Customer info
                 doc.setFontSize(12);
                 doc.setTextColor(0, 0, 0);
                 doc.text(`Kepada: ${customerName}`, 20, 50);
                 doc.text(`Tanggal: ${new Date().toLocaleDateString('id-ID')}`, 20, 60);
-                
+
                 // Product info
                 doc.text(`Produk: ${currentProduct.brand} - ${currentProduct.name}`, 20, 80);
                 doc.text(`Kapasitas: ${currentProduct.capacity} PK`, 20, 90);
                 doc.text(`Harga Unit: ${formatCurrency(currentProduct.price)}`, 20, 100);
-                
-                // Details from calculation
-                let yPos = 120;
-                const detailsContainer = document.getElementById('calculationDetails');
-                const details = detailsContainer.children;
-                
-                doc.text('RINCIAN BIAYA:', 20, yPos);
-                yPos += 10;
-                
-                if (details.length > 0) {
-                    for (let i = 0; i < details.length; i++) {
-                        const row = details[i];
-                        if (row.children.length >= 2) {
-                            const label = row.children[0].textContent || '';
-                            const value = row.children[1].textContent || '';
-                            
-                            if (i === details.length - 1) {
-                                doc.setFontSize(14);
-                                doc.setFont(undefined, 'bold');
-                            }
-                            
-                            doc.text(label, 20, yPos);
-                            doc.text(value, 180, yPos, { align: 'right' });
-                            yPos += 8;
-                        }
-                    }
-                } else {
-                    doc.text('Detail tidak tersedia', 20, yPos);
-                }
-                
+
                 // Total
                 doc.setFontSize(16);
                 doc.setFont(undefined, 'bold');
-                doc.text(`TOTAL: ${totalCostText}`, 105, yPos + 20, { align: 'center' });
-                
+                doc.text(`TOTAL: ${totalCostText}`, 105, 140, { align: 'center' });
+
                 // Footer
                 doc.setFontSize(10);
                 doc.setFont(undefined, 'normal');
                 doc.text('Terima kasih atas kepercayaan Anda kepada Nala Aircon', 105, 270, { align: 'center' });
-                doc.text('Hubungi kami untuk informasi lebih lanjut', 105, 280, { align: 'center' });
-                
-                // Save with safe filename
+
+                // Save
                 const safeCustomerName = customerName.replace(/[^a-zA-Z0-9]/g, '_');
                 const filename = `Quotation-${safeCustomerName}-${new Date().toISOString().split('T')[0]}.pdf`;
                 doc.save(filename);
-                
+
             } catch (error) {
                 console.error('PDF Export Error:', error);
                 alert('Terjadi kesalahan saat mengekspor PDF. Silakan coba lagi.');
             }
         }
 
-        // Debounced calculation to prevent multiple rapid calculations
-        let calculationTimeout;
-        function debouncedCalculate() {
-            clearTimeout(calculationTimeout);
-            calculationTimeout = setTimeout(calculateTotal, 200);
-        }
-
-        // Event listeners with better error handling
+        // Event Listeners
         document.addEventListener('DOMContentLoaded', function() {
-            try {
-                generateTable();
-                
-                // Form input listeners with debouncing
-                const inputs = ['pipeLength', 'cableLength', 'specialPipeLength', 'ducktipQty', 'bracketQty', 'drainPipeQty', 'ductingQty'];
-                inputs.forEach(id => {
-                    const element = document.getElementById(id);
-                    if (element) {
-                        element.addEventListener('input', debouncedCalculate);
-                        element.addEventListener('change', debouncedCalculate);
-                        
-                        // Prevent negative values
-                        element.addEventListener('input', function() {
-                            if (this.value < 0) this.value = 0;
-                        });
-                    }
-                });
-                
-                // Button listeners
-                const resetBtn = document.getElementById('resetBtn');
-                const exportBtn = document.getElementById('exportPdfBtn');
-                
-                if (resetBtn) {
-                    resetBtn.addEventListener('click', function() {
-                        resetForm();
-                        setTimeout(calculateTotal, 100);
-                    });
+            generateProductList();
+
+            // Add input event listeners for auto-calculation
+            const inputs = ['pipeLength', 'cableLength', 'specialPipeLength', 'ducktipQty', 'bracketQty', 'drainPipeQty', 'ductingQty'];
+            inputs.forEach(id => {
+                const element = document.getElementById(id);
+                if (element) {
+                    element.addEventListener('input', calculateTotal);
+                    element.addEventListener('change', calculateTotal);
                 }
-                
-                if (exportBtn) {
-                    exportBtn.addEventListener('click', exportToPDF);
-                }
-                
-            } catch (error) {
-                console.error('Initialization Error:', error);
-                alert('Terjadi kesalahan saat menginisialisasi aplikasi.');
-            }
+            });
         });
     </script>
 </body>
